@@ -40,7 +40,14 @@ static void convertFontName(C_TEXT& from, std::string& to) {
     dataSize,
     eVTC_SHIFT_JIS);
     
-    to = std::string((const char *)&buf[0]);
+    //use the conversion's own reported length instead of relying on the
+    //buffer's zero-initialised tail to act as an implicit null terminator;
+    //a negative/zero result means the conversion failed or produced nothing
+    if(len > 0 && (uint32_t)len <= dataSize){
+        to = std::string((const char *)&buf[0], (size_t)len);
+    }else{
+        to.clear();
+    }
 }
 
 // --- Workbook
@@ -959,9 +966,16 @@ void CommandDispatcher (PA_long32 pProcNum, sLONG_PTR *pResult, PackagePtr pPara
 void XLS_WORKBOOK_Create(sLONG_PTR *pResult, PackagePtr pParams)
 {
 	C_LONGINT returnValue;
+	try
+	{
 	
 	_workbookCreate(returnValue);
 	
+	}
+	catch(...)
+	{
+	}
+
 	returnValue.setReturn(pResult);
 }
 
@@ -977,9 +991,11 @@ void XLS_WORKBOOK_CLEAR(sLONG_PTR *pResult, PackagePtr pParams)
 
 void XLS_WORKBOOK_Save_document(sLONG_PTR *pResult, PackagePtr pParams)
 {
+	C_LONGINT returnValue;
+	try
+	{
 	C_LONGINT Param1;
 	C_TEXT Param2;
-	C_LONGINT returnValue;
 	
 	Param1.fromParamAtIndex(pParams, 1);
 	Param2.fromParamAtIndex(pParams, 2);
@@ -998,54 +1014,81 @@ void XLS_WORKBOOK_Save_document(sLONG_PTR *pResult, PackagePtr pParams)
 #endif	
 	}
 	
+	}
+	catch(...)
+	{
+	}
+
 	returnValue.setReturn(pResult);
 }
 
 void XLS_WORKBOOK_Create_sheet(sLONG_PTR *pResult, PackagePtr pParams)
 {
+	C_LONGINT returnValue;
+	try
+	{
 	C_LONGINT Param1;
 	C_TEXT Param2;
-	C_LONGINT returnValue;
 	
 	Param1.fromParamAtIndex(pParams, 1);
 	Param2.fromParamAtIndex(pParams, 2);
 	
 	_worksheetCreate(_workbookGet(Param1), Param2, returnValue);
 	
+	}
+	catch(...)
+	{
+	}
+
 	returnValue.setReturn(pResult);
 }
 
 void XLS_WORKBOOK_Create_format(sLONG_PTR *pResult, PackagePtr pParams)
 {
-	C_LONGINT Param1;
 	C_LONGINT returnValue;
+	try
+	{
+	C_LONGINT Param1;
 	
 	Param1.fromParamAtIndex(pParams, 1);
 	
 	_formatCreate(_workbookGet(Param1), returnValue);
 	
+	}
+	catch(...)
+	{
+	}
+
 	returnValue.setReturn(pResult);
 }
 
 void XLS_WORKBOOK_Create_font(sLONG_PTR *pResult, PackagePtr pParams)
 {
+	C_LONGINT returnValue;
+	try
+	{
 	C_LONGINT Param1;
 	C_TEXT Param2;
-	C_LONGINT returnValue;
 
 	Param1.fromParamAtIndex(pParams, 1);
 	Param2.fromParamAtIndex(pParams, 2);
 
 	_fontCreate(_workbookGet(Param1), Param2, returnValue);
+	}
+	catch(...)
+	{
+	}
 
 	returnValue.setReturn(pResult);
 }
 
 void XLS_WORKBOOK_Create_fn0_node(sLONG_PTR *pResult, PackagePtr pParams)
 {
+	C_LONGINT returnValue;
+	try
+	{
 	C_LONGINT Param1;
 	C_LONGINT Param2;
-	C_LONGINT returnValue;
 
 	Param1.fromParamAtIndex(pParams, 1);
 	Param2.fromParamAtIndex(pParams, 2);
@@ -1063,15 +1106,22 @@ void XLS_WORKBOOK_Create_fn0_node(sLONG_PTR *pResult, PackagePtr pParams)
 		
 	}
 	
+	}
+	catch(...)
+	{
+	}
+
 	returnValue.setReturn(pResult);
 }
 
 void XLS_WORKBOOK_Create_fn1_node(sLONG_PTR *pResult, PackagePtr pParams)
 {
+	C_LONGINT returnValue;
+	try
+	{
 	C_LONGINT Param1;
 	C_LONGINT Param2;
 	C_LONGINT Param3;
-	C_LONGINT returnValue;
 	
 	Param1.fromParamAtIndex(pParams, 1);
 	Param2.fromParamAtIndex(pParams, 2);
@@ -1091,16 +1141,23 @@ void XLS_WORKBOOK_Create_fn1_node(sLONG_PTR *pResult, PackagePtr pParams)
 		
 	}
 	
+	}
+	catch(...)
+	{
+	}
+
 	returnValue.setReturn(pResult);
 }
 
 void XLS_WORKBOOK_Create_fn2_node(sLONG_PTR *pResult, PackagePtr pParams)
 {
+	C_LONGINT returnValue;
+	try
+	{
 	C_LONGINT Param1;
 	C_LONGINT Param2;
 	C_LONGINT Param3;
 	C_LONGINT Param4;
-	C_LONGINT returnValue;
 	
 	Param1.fromParamAtIndex(pParams, 1);
 	Param2.fromParamAtIndex(pParams, 2);
@@ -1122,17 +1179,24 @@ void XLS_WORKBOOK_Create_fn2_node(sLONG_PTR *pResult, PackagePtr pParams)
 		
 	}	
 	
+	}
+	catch(...)
+	{
+	}
+
 	returnValue.setReturn(pResult);
 }
 
 void XLS_WORKBOOK_Create_area_node(sLONG_PTR *pResult, PackagePtr pParams)
 {
+	C_LONGINT returnValue;
+	try
+	{
 	C_LONGINT Param1;
 	C_LONGINT Param2;
 	C_LONGINT Param3;
 	C_LONGINT Param4;
 	C_LONGINT Param5;
-	C_LONGINT returnValue;
 
 	Param1.fromParamAtIndex(pParams, 1);
 	Param2.fromParamAtIndex(pParams, 2);
@@ -1147,14 +1211,22 @@ void XLS_WORKBOOK_Create_area_node(sLONG_PTR *pResult, PackagePtr pParams)
 		cell_t *c1 = _cellGet(Param2);
 		cell_t *c2 = _cellGet(Param3);
 		
-		cell_addr_mode_t address = (cell_addr_mode_t)Param4.getIntValue();
-		cell_op_class_t mode = (cell_op_class_t)Param5.getIntValue();	
+		if((c1) && (c2)){
+			
+			cell_addr_mode_t address = (cell_addr_mode_t)Param4.getIntValue();
+			cell_op_class_t mode = (cell_op_class_t)Param5.getIntValue();	
+			
+			expression_node_factory_t& maker = w->GetFormulaFactory();
+			expression_node_t *n = maker.area(*c1, *c2, address, mode);
+			
+			_nodeMap(n, returnValue);	
+			
+		}
 		
-		expression_node_factory_t& maker = w->GetFormulaFactory();
-		expression_node_t *n = maker.area(*c1, *c2, address, mode);
-		
-		_nodeMap(n, returnValue);	
-		
+	}
+	}
+	catch(...)
+	{
 	}
 
 	returnValue.setReturn(pResult);
@@ -1162,11 +1234,13 @@ void XLS_WORKBOOK_Create_area_node(sLONG_PTR *pResult, PackagePtr pParams)
 
 void XLS_WORKBOOK_Create_cell_node(sLONG_PTR *pResult, PackagePtr pParams)
 {
+	C_LONGINT returnValue;
+	try
+	{
 	C_LONGINT Param1;
 	C_LONGINT Param2;
 	C_LONGINT Param3;
 	C_LONGINT Param4;
-	C_LONGINT returnValue;
 
 	Param1.fromParamAtIndex(pParams, 1);
 	Param2.fromParamAtIndex(pParams, 2);
@@ -1179,14 +1253,22 @@ void XLS_WORKBOOK_Create_cell_node(sLONG_PTR *pResult, PackagePtr pParams)
 		
 		cell_t *c = _cellGet(Param2);
 		
-		cell_addr_mode_t address = (cell_addr_mode_t)Param3.getIntValue();
-		cell_op_class_t mode = (cell_op_class_t)Param4.getIntValue();	
+		if(c){
+			
+			cell_addr_mode_t address = (cell_addr_mode_t)Param3.getIntValue();
+			cell_op_class_t mode = (cell_op_class_t)Param4.getIntValue();	
+			
+			expression_node_factory_t& maker = w->GetFormulaFactory();
+			expression_node_t *n = maker.cell(*c, address, mode);
+			
+			_nodeMap(n, returnValue);	
+			
+		}
 		
-		expression_node_factory_t& maker = w->GetFormulaFactory();
-		expression_node_t *n = maker.cell(*c, address, mode);
-		
-		_nodeMap(n, returnValue);	
-		
+	}
+	}
+	catch(...)
+	{
 	}
 
 	returnValue.setReturn(pResult);
@@ -1198,12 +1280,14 @@ void XLS_WORKBOOK_Create_cell_node(sLONG_PTR *pResult, PackagePtr pParams)
 
 void XLS_WORKSHEET_Set_cell_text(sLONG_PTR *pResult, PackagePtr pParams)
 {
+	C_LONGINT returnValue;
+	try
+	{
 	C_LONGINT Param1;
 	C_LONGINT Param2;
 	C_LONGINT Param3;
 	C_LONGINT Param4;
 	C_TEXT Param5;
-	C_LONGINT returnValue;
 	
 	Param1.fromParamAtIndex(pParams, 1);
 	Param2.fromParamAtIndex(pParams, 2);
@@ -1235,17 +1319,24 @@ void XLS_WORKSHEET_Set_cell_text(sLONG_PTR *pResult, PackagePtr pParams)
 
 	}
 	
+	}
+	catch(...)
+	{
+	}
+
 	returnValue.setReturn(pResult);
 }
 
 void XLS_WORKSHEET_Set_cell_bool(sLONG_PTR *pResult, PackagePtr pParams)
 {
+	C_LONGINT returnValue;
+	try
+	{
 	C_LONGINT Param1;
 	C_LONGINT Param2;
 	C_LONGINT Param3;
 	C_LONGINT Param4;
 	C_LONGINT Param5;
-	C_LONGINT returnValue;
 	
 	Param1.fromParamAtIndex(pParams, 1);
 	Param2.fromParamAtIndex(pParams, 2);
@@ -1268,18 +1359,25 @@ void XLS_WORKSHEET_Set_cell_bool(sLONG_PTR *pResult, PackagePtr pParams)
 		
 	}
 	
+	}
+	catch(...)
+	{
+	}
+
 	returnValue.setReturn(pResult);
 }
 
 void XLS_WORKSHEET_Set_cell_real(sLONG_PTR *pResult, PackagePtr pParams)
 {
+	C_LONGINT returnValue;
+	try
+	{
 	C_LONGINT Param1;
 	C_LONGINT Param2;
 	C_LONGINT Param3;
 	C_LONGINT Param4;
 	C_REAL Param5;
 	C_LONGINT Param6;
-	C_LONGINT returnValue;
 	
 	Param1.fromParamAtIndex(pParams, 1);
 	Param2.fromParamAtIndex(pParams, 2);
@@ -1309,18 +1407,25 @@ void XLS_WORKSHEET_Set_cell_real(sLONG_PTR *pResult, PackagePtr pParams)
 		
 	}
 	
+	}
+	catch(...)
+	{
+	}
+
 	returnValue.setReturn(pResult);
 }
 
 void XLS_WORKSHEET_Set_cell_note(sLONG_PTR *pResult, PackagePtr pParams)
 {
+	C_LONGINT returnValue;
+	try
+	{
 	C_LONGINT Param1;
 	C_LONGINT Param2;
 	C_LONGINT Param3;
 	C_LONGINT Param4;
 	C_TEXT Param5;
 	C_TEXT Param6;
-	C_LONGINT returnValue;
 	
 	Param1.fromParamAtIndex(pParams, 1);
 	Param2.fromParamAtIndex(pParams, 2);
@@ -1351,18 +1456,25 @@ void XLS_WORKSHEET_Set_cell_note(sLONG_PTR *pResult, PackagePtr pParams)
 		
 	}
 	
+	}
+	catch(...)
+	{
+	}
+
 	returnValue.setReturn(pResult);
 }
 
 void XLS_WORKSHEET_Set_cell_link(sLONG_PTR *pResult, PackagePtr pParams)
 {
+	C_LONGINT returnValue;
+	try
+	{
 	C_LONGINT Param1;
 	C_LONGINT Param2;
 	C_LONGINT Param3;
 	C_LONGINT Param4;
 	C_TEXT Param5;
 	C_TEXT Param6;
-	C_LONGINT returnValue;
 	
 	Param1.fromParamAtIndex(pParams, 1);
 	Param2.fromParamAtIndex(pParams, 2);
@@ -1401,17 +1513,24 @@ void XLS_WORKSHEET_Set_cell_link(sLONG_PTR *pResult, PackagePtr pParams)
 		
 	}
 	
+	}
+	catch(...)
+	{
+	}
+
 	returnValue.setReturn(pResult);
 }
 
 void XLS_WORKSHEET_Set_cell_fn(sLONG_PTR *pResult, PackagePtr pParams)
 {
+	C_LONGINT returnValue;
+	try
+	{
 	C_LONGINT Param1;
 	C_LONGINT Param2;
 	C_LONGINT Param3;
 	C_LONGINT Param4;
 	C_LONGINT Param5;
-	C_LONGINT returnValue;
 	
 	Param1.fromParamAtIndex(pParams, 1);
 	Param2.fromParamAtIndex(pParams, 2);
@@ -1435,6 +1554,11 @@ void XLS_WORKSHEET_Set_cell_fn(sLONG_PTR *pResult, PackagePtr pParams)
 		
 	}
 	
+	}
+	catch(...)
+	{
+	}
+
 	returnValue.setReturn(pResult);
 }
 
@@ -1515,12 +1639,14 @@ void XLS_WORKSHEET_MERGE_CELLS(sLONG_PTR *pResult, PackagePtr pParams)
 
 void XLS_WORKSHEET_Get_cell_range(sLONG_PTR *pResult, PackagePtr pParams)
 {
+	C_LONGINT returnValue;
+	try
+	{
 	C_LONGINT Param1;
 	C_LONGINT Param2;
 	C_LONGINT Param3;
 	C_LONGINT Param4;
 	C_LONGINT Param5;
-	C_LONGINT returnValue;
 
 	Param1.fromParamAtIndex(pParams, 1);
 	Param2.fromParamAtIndex(pParams, 2);
@@ -1540,16 +1666,22 @@ void XLS_WORKSHEET_Get_cell_range(sLONG_PTR *pResult, PackagePtr pParams)
 		_rangeMap(r, returnValue);
 		
 	}
+	}
+	catch(...)
+	{
+	}
 
 	returnValue.setReturn(pResult);
 }
 
 void XLS_WORKSHEET_Get_cell(sLONG_PTR *pResult, PackagePtr pParams)
 {
+	C_LONGINT returnValue;
+	try
+	{
 	C_LONGINT Param1;
 	C_LONGINT Param2;
 	C_LONGINT Param3;
-	C_LONGINT returnValue;
 
 	Param1.fromParamAtIndex(pParams, 1);
 	Param2.fromParamAtIndex(pParams, 2);
@@ -1565,6 +1697,10 @@ void XLS_WORKSHEET_Get_cell(sLONG_PTR *pResult, PackagePtr pParams)
 		_cellMap(c, returnValue);
 		
 	}	
+	}
+	catch(...)
+	{
+	}
 
 	returnValue.setReturn(pResult);
 }
@@ -1620,8 +1756,10 @@ void XLS_CELL_SET_FORMAT(sLONG_PTR *pResult, PackagePtr pParams)
 
 void XLS_CELL_Get_row(sLONG_PTR *pResult, PackagePtr pParams)
 {
-	C_LONGINT Param1;
 	C_LONGINT returnValue;
+	try
+	{
+	C_LONGINT Param1;
 
 	Param1.fromParamAtIndex(pParams, 1);
 
@@ -1631,13 +1769,20 @@ void XLS_CELL_Get_row(sLONG_PTR *pResult, PackagePtr pParams)
 		returnValue.setIntValue(c->GetRow());
 	}
 	
+	}
+	catch(...)
+	{
+	}
+
 	returnValue.setReturn(pResult);
 }
 
 void XLS_CELL_Get_col(sLONG_PTR *pResult, PackagePtr pParams)
 {
-	C_LONGINT Param1;
 	C_LONGINT returnValue;
+	try
+	{
+	C_LONGINT Param1;
 
 	Param1.fromParamAtIndex(pParams, 1);
 
@@ -1647,6 +1792,11 @@ void XLS_CELL_Get_col(sLONG_PTR *pResult, PackagePtr pParams)
 		returnValue.setIntValue(c->GetCol());
 	}
 	
+	}
+	catch(...)
+	{
+	}
+
 	returnValue.setReturn(pResult);
 }
 
@@ -1668,8 +1818,10 @@ void XLS_CELL_SET_NUMERIC_FORMAT(sLONG_PTR *pResult, PackagePtr pParams)
 
 void XLS_CELL_Get_format(sLONG_PTR *pResult, PackagePtr pParams)
 {
-	C_LONGINT Param1;
 	C_LONGINT returnValue;
+	try
+	{
+	C_LONGINT Param1;
 
 	Param1.fromParamAtIndex(pParams, 1);
 
@@ -1689,6 +1841,10 @@ void XLS_CELL_Get_format(sLONG_PTR *pResult, PackagePtr pParams)
 			}
 		}
 		
+	}
+	}
+	catch(...)
+	{
 	}
 
 	returnValue.setReturn(pResult);
@@ -2515,8 +2671,10 @@ void XLS_FONT_SET_SHADOW(sLONG_PTR *pResult, PackagePtr pParams)
 
 void XLS_FONT_Get_name(sLONG_PTR *pResult, PackagePtr pParams)
 {
-	C_LONGINT Param1;
 	C_TEXT returnValue;
+	try
+	{
+	C_LONGINT Param1;
 
 	Param1.fromParamAtIndex(pParams, 1);
 
@@ -2527,13 +2685,20 @@ void XLS_FONT_Get_name(sLONG_PTR *pResult, PackagePtr pParams)
 		returnValue.setUTF8String((const uint8_t *)name.c_str(), name.size());
 	}
 	
+	}
+	catch(...)
+	{
+	}
+
 	returnValue.setReturn(pResult);
 }
 
 void XLS_FONT_Get_height(sLONG_PTR *pResult, PackagePtr pParams)
 {
-	C_LONGINT Param1;
 	C_LONGINT returnValue;
+	try
+	{
+	C_LONGINT Param1;
 
 	Param1.fromParamAtIndex(pParams, 1);
 
@@ -2543,13 +2708,20 @@ void XLS_FONT_Get_height(sLONG_PTR *pResult, PackagePtr pParams)
 		returnValue.setIntValue(f->GetHeight());
 	}
 	
+	}
+	catch(...)
+	{
+	}
+
 	returnValue.setReturn(pResult);
 }
 
 void XLS_FONT_Get_boldness(sLONG_PTR *pResult, PackagePtr pParams)
 {
-	C_LONGINT Param1;
 	C_LONGINT returnValue;
+	try
+	{
+	C_LONGINT Param1;
 
 	Param1.fromParamAtIndex(pParams, 1);
 
@@ -2558,14 +2730,20 @@ void XLS_FONT_Get_boldness(sLONG_PTR *pResult, PackagePtr pParams)
 	if(f){
 		returnValue.setIntValue(f->GetBoldStyle());
 	}
+	}
+	catch(...)
+	{
+	}
 
 	returnValue.setReturn(pResult);
 }
 
 void XLS_FONT_Get_underline(sLONG_PTR *pResult, PackagePtr pParams)
 {
-	C_LONGINT Param1;
 	C_LONGINT returnValue;
+	try
+	{
+	C_LONGINT Param1;
 
 	Param1.fromParamAtIndex(pParams, 1);
 
@@ -2575,13 +2753,20 @@ void XLS_FONT_Get_underline(sLONG_PTR *pResult, PackagePtr pParams)
 		returnValue.setIntValue(f->GetUnderlineStyle());
 	}
 	
+	}
+	catch(...)
+	{
+	}
+
 	returnValue.setReturn(pResult);
 }
 
 void XLS_FONT_Get_script_style(sLONG_PTR *pResult, PackagePtr pParams)
 {
-	C_LONGINT Param1;
 	C_LONGINT returnValue;
+	try
+	{
+	C_LONGINT Param1;
 
 	Param1.fromParamAtIndex(pParams, 1);
 
@@ -2591,13 +2776,20 @@ void XLS_FONT_Get_script_style(sLONG_PTR *pResult, PackagePtr pParams)
 		returnValue.setIntValue(f->GetScriptStyle());
 	}
 	
+	}
+	catch(...)
+	{
+	}
+
 	returnValue.setReturn(pResult);
 }
 
 void XLS_FONT_Get_color_id(sLONG_PTR *pResult, PackagePtr pParams)
 {
-	C_LONGINT Param1;
 	C_LONGINT returnValue;
+	try
+	{
+	C_LONGINT Param1;
 
 	Param1.fromParamAtIndex(pParams, 1);
 
@@ -2607,13 +2799,20 @@ void XLS_FONT_Get_color_id(sLONG_PTR *pResult, PackagePtr pParams)
 		returnValue.setIntValue(f->GetColorIdx());
 	}
 	
+	}
+	catch(...)
+	{
+	}
+
 	returnValue.setReturn(pResult);
 }
 
 void XLS_FONT_Get_strikeout(sLONG_PTR *pResult, PackagePtr pParams)
 {
-	C_LONGINT Param1;
 	C_LONGINT returnValue;
+	try
+	{
+	C_LONGINT Param1;
 
 	Param1.fromParamAtIndex(pParams, 1);
 
@@ -2622,14 +2821,20 @@ void XLS_FONT_Get_strikeout(sLONG_PTR *pResult, PackagePtr pParams)
 	if(f){
 		returnValue.setIntValue(f->GetStrikeout());
 	}
+	}
+	catch(...)
+	{
+	}
 
 	returnValue.setReturn(pResult);
 }
 
 void XLS_FONT_Get_shadow(sLONG_PTR *pResult, PackagePtr pParams)
 {
-	C_LONGINT Param1;
 	C_LONGINT returnValue;
+	try
+	{
+	C_LONGINT Param1;
 
 	Param1.fromParamAtIndex(pParams, 1);
 
@@ -2637,6 +2842,10 @@ void XLS_FONT_Get_shadow(sLONG_PTR *pResult, PackagePtr pParams)
 	
 	if(f){
 		returnValue.setIntValue(f->GetShadow());
+	}
+	}
+	catch(...)
+	{
 	}
 
 	returnValue.setReturn(pResult);
@@ -2660,8 +2869,10 @@ void XLS_FONT_SET_ITALIC(sLONG_PTR *pResult, PackagePtr pParams)
 
 void XLS_FONT_Get_italic(sLONG_PTR *pResult, PackagePtr pParams)
 {
-	C_LONGINT Param1;
 	C_LONGINT returnValue;
+	try
+	{
+	C_LONGINT Param1;
 
 	Param1.fromParamAtIndex(pParams, 1);
 
@@ -2671,6 +2882,11 @@ void XLS_FONT_Get_italic(sLONG_PTR *pResult, PackagePtr pParams)
 		returnValue.setIntValue(f->GetItalic());
 	}
 	
+	}
+	catch(...)
+	{
+	}
+
 	returnValue.setReturn(pResult);
 }
 
@@ -2689,8 +2905,10 @@ void XLS_FONT_RELEASE(sLONG_PTR *pResult, PackagePtr pParams)
 
 void XLS_FORMAT_Get_valign(sLONG_PTR *pResult, PackagePtr pParams)
 {
-	C_LONGINT Param1;
 	C_LONGINT returnValue;
+	try
+	{
+	C_LONGINT Param1;
 
 	Param1.fromParamAtIndex(pParams, 1);
 
@@ -2698,6 +2916,10 @@ void XLS_FORMAT_Get_valign(sLONG_PTR *pResult, PackagePtr pParams)
 	
 	if(f){
 		returnValue.setIntValue(f->GetVAlign());
+	}
+	}
+	catch(...)
+	{
 	}
 
 	returnValue.setReturn(pResult);
@@ -2722,8 +2944,10 @@ void XLS_FORMAT_SET_FONT(sLONG_PTR *pResult, PackagePtr pParams)
 
 void XLS_FORMAT_Get_font(sLONG_PTR *pResult, PackagePtr pParams)
 {
-	C_LONGINT Param1;
 	C_LONGINT returnValue;
+	try
+	{
+	C_LONGINT Param1;
 
 	Param1.fromParamAtIndex(pParams, 1);
 
@@ -2743,6 +2967,10 @@ void XLS_FORMAT_Get_font(sLONG_PTR *pResult, PackagePtr pParams)
 			}
 		}
 		
+	}
+	}
+	catch(...)
+	{
 	}
 
 	returnValue.setReturn(pResult);
@@ -2766,8 +2994,10 @@ void XLS_FORMAT_SET_NUMERIC_FORMAT(sLONG_PTR *pResult, PackagePtr pParams)
 
 void XLS_FORMAT_Get_numeric_format(sLONG_PTR *pResult, PackagePtr pParams)
 {
-	C_LONGINT Param1;
 	C_LONGINT returnValue;
+	try
+	{
+	C_LONGINT Param1;
 
 	Param1.fromParamAtIndex(pParams, 1);
 
@@ -2775,6 +3005,10 @@ void XLS_FORMAT_Get_numeric_format(sLONG_PTR *pResult, PackagePtr pParams)
 	
 	if(f){
 		returnValue.setIntValue(f->GetFormat());
+	}
+	}
+	catch(...)
+	{
 	}
 
 	returnValue.setReturn(pResult);
@@ -2932,8 +3166,10 @@ void XLS_FORMAT_SET_HIDDEN(sLONG_PTR *pResult, PackagePtr pParams)
 
 void XLS_FORMAT_Get_halign(sLONG_PTR *pResult, PackagePtr pParams)
 {
-	C_LONGINT Param1;
 	C_LONGINT returnValue;
+	try
+	{
+	C_LONGINT Param1;
 
 	Param1.fromParamAtIndex(pParams, 1);
 
@@ -2942,14 +3178,20 @@ void XLS_FORMAT_Get_halign(sLONG_PTR *pResult, PackagePtr pParams)
 	if(f){
 		returnValue.setIntValue(f->GetHAlign());
 	}
+	}
+	catch(...)
+	{
+	}
 
 	returnValue.setReturn(pResult);
 }
 
 void XLS_FORMAT_Get_orientation(sLONG_PTR *pResult, PackagePtr pParams)
 {
-	C_LONGINT Param1;
 	C_LONGINT returnValue;
+	try
+	{
+	C_LONGINT Param1;
 
 	Param1.fromParamAtIndex(pParams, 1);
 
@@ -2957,6 +3199,10 @@ void XLS_FORMAT_Get_orientation(sLONG_PTR *pResult, PackagePtr pParams)
 	
 	if(f){
 		returnValue.setIntValue(f->GetTxtOrientation());
+	}
+	}
+	catch(...)
+	{
 	}
 
 	returnValue.setReturn(pResult);
@@ -2983,8 +3229,10 @@ void XLS_FORMAT_GET_COLOR_ID(sLONG_PTR *pResult, PackagePtr pParams)
 
 void XLS_FORMAT_Get_fill_style(sLONG_PTR *pResult, PackagePtr pParams)
 {
-	C_LONGINT Param1;
 	C_LONGINT returnValue;
+	try
+	{
+	C_LONGINT Param1;
 
 	Param1.fromParamAtIndex(pParams, 1);
 
@@ -2993,14 +3241,20 @@ void XLS_FORMAT_Get_fill_style(sLONG_PTR *pResult, PackagePtr pParams)
 	if(f){
 		returnValue.setIntValue(f->GetFillStyle());
 	}
+	}
+	catch(...)
+	{
+	}
 
 	returnValue.setReturn(pResult);
 }
 
 void XLS_FORMAT_Get_wrap(sLONG_PTR *pResult, PackagePtr pParams)
 {
-	C_LONGINT Param1;
 	C_LONGINT returnValue;
+	try
+	{
+	C_LONGINT Param1;
 
 	Param1.fromParamAtIndex(pParams, 1);
 
@@ -3008,6 +3262,10 @@ void XLS_FORMAT_Get_wrap(sLONG_PTR *pResult, PackagePtr pParams)
 	
 	if(f){
 		returnValue.setIntValue(f->IsWrap());
+	}
+	}
+	catch(...)
+	{
 	}
 
 	returnValue.setReturn(pResult);
@@ -3034,9 +3292,11 @@ void XLS_FORMAT_SET_BORDER_COLOR(sLONG_PTR *pResult, PackagePtr pParams)
 
 void XLS_FORMAT_Get_border_style(sLONG_PTR *pResult, PackagePtr pParams)
 {
+	C_LONGINT returnValue;
+	try
+	{
 	C_LONGINT Param1;
 	C_LONGINT Param2;
-	C_LONGINT returnValue;
 
 	Param1.fromParamAtIndex(pParams, 1);
 	Param2.fromParamAtIndex(pParams, 2);
@@ -3046,15 +3306,21 @@ void XLS_FORMAT_Get_border_style(sLONG_PTR *pResult, PackagePtr pParams)
 	if(f){
 		returnValue.setIntValue(f->GetBorderStyle((border_side_t)Param2.getIntValue()));
 	}
+	}
+	catch(...)
+	{
+	}
 
 	returnValue.setReturn(pResult);
 }
 
 void XLS_FORMAT_Get_border_color_id(sLONG_PTR *pResult, PackagePtr pParams)
 {
+	C_LONGINT returnValue;
+	try
+	{
 	C_LONGINT Param1;
 	C_LONGINT Param2;
-	C_LONGINT returnValue;
 
 	Param1.fromParamAtIndex(pParams, 1);
 	Param2.fromParamAtIndex(pParams, 2);
@@ -3065,13 +3331,20 @@ void XLS_FORMAT_Get_border_color_id(sLONG_PTR *pResult, PackagePtr pParams)
 		returnValue.setIntValue(f->GetBorderColorIdx((border_side_t)Param2.getIntValue()));
 	}
 	
+	}
+	catch(...)
+	{
+	}
+
 	returnValue.setReturn(pResult);
 }
 
 void XLS_FORMAT_Get_locked(sLONG_PTR *pResult, PackagePtr pParams)
 {
-	C_LONGINT Param1;
 	C_LONGINT returnValue;
+	try
+	{
+	C_LONGINT Param1;
 
 	Param1.fromParamAtIndex(pParams, 1);
 
@@ -3080,14 +3353,20 @@ void XLS_FORMAT_Get_locked(sLONG_PTR *pResult, PackagePtr pParams)
 	if(f){
 		returnValue.setIntValue(f->IsLocked());
 	}
+	}
+	catch(...)
+	{
+	}
 
 	returnValue.setReturn(pResult);
 }
 
 void XLS_FORMAT_Get_hidden(sLONG_PTR *pResult, PackagePtr pParams)
 {
-	C_LONGINT Param1;
 	C_LONGINT returnValue;
+	try
+	{
+	C_LONGINT Param1;
 
 	Param1.fromParamAtIndex(pParams, 1);
 
@@ -3097,6 +3376,11 @@ void XLS_FORMAT_Get_hidden(sLONG_PTR *pResult, PackagePtr pParams)
 		returnValue.setIntValue(f->IsHidden());
 	}
 	
+	}
+	catch(...)
+	{
+	}
+
 	returnValue.setReturn(pResult);
 }
 
@@ -3119,5 +3403,5 @@ void XLS_NODE_RELEASE(sLONG_PTR *pResult, PackagePtr pParams)
 	
 	Param1.fromParamAtIndex(pParams, 1);
 	
-	_rangeRelease(Param1);
+	_nodeRelease(Param1);
 }
