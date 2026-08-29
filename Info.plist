@@ -12,10 +12,10 @@
 	<string>6.0</string>
 	<key>CFBundlePackageType</key>
 	<string>BNDL</string>
+	<key>CFBundleShortVersionString</key>
+	<string>2.4.2</string>
 	<key>CFBundleSignature</key>
 	<string>4D06</string>
-	<key>CFBundleShortVersionString</key>
-	<string>2.4.1</string>
 	<key>CSResourcesFileMapped</key>
 	<true/>
 </dict>
