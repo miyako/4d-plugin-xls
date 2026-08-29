@@ -4,3 +4,4 @@ Objs/*
 XLS.4dbase/Plugins/XLS.bundle/Contents/Windows64/XLS.exp
 XLS.4dbase/Plugins/XLS.bundle/Contents/Windows64/XLS.lib
 XLS.vcxproj.user
+build/*
